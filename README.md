@@ -5,7 +5,7 @@
 | 項目 | 内容 |
 |---|---|
 | グループ | Group 1 |
-| アプリ名 | フードデリバリーサイト(Food Delivery Site) |
+| アプリ名 | Food Delivery Site |
 | 種類 | Webアプリケーション |
 | 開発目的 | お客様が簡単に料理を注文でき、管理者が注文や商品を管理できるサイトを作る |
 | 対象ユーザー | Customer（お客様）、Admin（管理者） |
@@ -14,8 +14,8 @@
 
 ### 👥 メンバーの担当
 
-- **キラン・タマン：** Customer Panel（お客様用の画面）
-- **ニルマラ・ラウト：** Admin Panel（管理者用の画面）
+- **キラン・タマン：** Customer Panel（お客様用の機能）＋ Frontend（お客様用・管理者用の画面デザインと実装）
+- **ニルマラ・ラウト：** Admin Panel（管理者用の機能・処理）
 
 ---
 
@@ -401,6 +401,9 @@ flowchart TD
 
 | 作業 | 内容 |
 |---|---|
+| フロントエンド全体 | Customer PanelとAdmin Panelの画面デザイン・レイアウトを作る |
+| HTML・CSS・Bootstrap | すべての画面を見やすく、使いやすくデザインする |
+| JavaScript | ボタン、メニュー、カートなど画面上の動きを作る |
 | ホーム画面 | サイトの最初の画面を作る |
 | 料理一覧 | 料理の名前、写真、値段を表示する |
 | 登録・ログイン | お客様のアカウントを管理する |
@@ -411,7 +414,9 @@ flowchart TD
 
 ### 👩‍💻 メンバー2：ニルマラ・ラウト
 
-**担当：管理者用の画面（Admin Panel）**
+**担当：管理者用の機能・処理（Admin Panel）**
+
+管理者用画面の見た目・フロントエンドはキラン・タマンが担当し、ニルマラ・ラウトは管理者機能の処理とデータ管理を担当します。
 
 | 作業 | 内容 |
 |---|---|
@@ -475,7 +480,7 @@ flowchart TD
 
 このシステムには、Customer PanelとAdmin Panelの2つがあります。
 
-キラン・タマンはCustomer Panelを担当し、ニルマラ・ラウトはAdmin Panelを担当します。
+キラン・タマンはCustomer Panelと、Customer Panel・Admin Panelの両方のFrontendを担当します。ニルマラ・ラウトはAdmin Panelの機能と処理を担当します。
 
 HTML、CSS、Bootstrap、JavaScript、PHP、Laravel、MySQL、Dockerを使って開発します。
 
