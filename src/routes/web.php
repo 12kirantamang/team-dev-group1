@@ -34,8 +34,9 @@ Route::get('/admin', function () {
     return view('admin.panel');
 });
 
+Route::get('/checkout/success', [StripeCheckoutController::class, 'success']);
+
 Route::middleware('auth')->group(function () {
     Route::get('/checkout', [StripeCheckoutController::class, 'show']);
     Route::post('/checkout', [StripeCheckoutController::class, 'checkout']);
-    Route::get('/checkout/success', [StripeCheckoutController::class, 'success']);
 });

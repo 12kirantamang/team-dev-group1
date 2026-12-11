@@ -144,28 +144,94 @@ class StripeCheckoutController extends Controller
             return redirect('/');
         }
 
-        $order = Order::where('stripe_session_id', $sessionId)->first();
+        Stripe::setApiKey(config('services.stripe.secret'));
 
-        if ($order) {
-            $paymentIntentId = null;
+        try {
+            $session = Session::retrieve($sessionId);
 
-            try {
-                Stripe::setApiKey(config('services.stripe.secret'));
-                $session = Session::retrieve($sessionId);
-                $paymentIntentId = $session->payment_intent;
+            $customerDetails = $session->customer_details;
+            $metadata = $session->metadata;
+            $customerName = $customerDetails->name
+                ?? $metadata->customer_name
+                ?? $request->user()?->name
+                ?? 'ゲスト';
+            $customerEmail = $customerDetails->email
+                ?? $metadata->customer_email
+                ?? $session->customer_email
+                ?? $request->user()?->email;
+            $customerPhone = $customerDetails->phone
+                ?? $metadata->phone
+                ?? null;
+            $amountTotal = (int) ($session->amount_total ?? 0);
+            $paid = $session->payment_status === 'paid';
 
-                if ($session->payment_status === 'paid') {
-                    $order->update([
-                        'payment_status' => 'Paid',
-                        'payment_status_normalized' => 'paid',
-                        'stripe_payment_intent_id' => $paymentIntentId,
-                        'status' => $order->status === 'Canceled' ? 'Canceled' : 'Preparing',
-                        'order_status' => $order->order_status === 'Canceled' ? 'Canceled' : 'Preparing',
+            $order = Order::firstOrCreate(
+                ['stripe_session_id' => $session->id],
+                [
+                    'order_number' => $metadata->order_number
+                        ?? 'FX'.now()->format('ymdHis').random_int(10, 99),
+                    'user_id' => $request->user()?->id,
+                    'customer_name' => $customerName,
+                    'customer_email' => $customerEmail,
+                    'customer_phone' => $customerPhone,
+                    'delivery_address' => $metadata->address
+                        ?? (($metadata->delivery ?? null) === 'pickup' ? '店頭受取' : null),
+                    'delivery' => $metadata->delivery ?? 'delivery',
+                    'address' => $metadata->address ?? null,
+                    'phone' => $metadata->phone ?? $customerPhone,
+                    'subtotal' => $amountTotal,
+                    'delivery_fee' => 0,
+                    'total' => $amountTotal,
+                    'total_amount' => $amountTotal,
+                    'payment_method' => 'stripe',
+                    'payment_status' => $paid ? 'Paid' : 'Pending',
+                    'payment_status_normalized' => $paid ? 'paid' : 'pending',
+                    'status' => 'Pending',
+                    'order_status' => 'Pending',
+                    'stripe_payment_intent_id' => is_string($session->payment_intent)
+                        ? $session->payment_intent
+                        : ($session->payment_intent->id ?? null),
+                ]
+            );
+
+            // The checkout request normally created the order first. Refreshing this
+            // page updates that row and never creates a second one for the session.
+            $order->update([
+                'customer_name' => $customerName ?: $order->customer_name,
+                'customer_email' => $customerEmail ?: $order->customer_email,
+                'customer_phone' => $customerPhone ?: $order->customer_phone,
+                'total' => $amountTotal ?: $order->total,
+                'total_amount' => $amountTotal ?: $order->total_amount,
+                'payment_method' => 'stripe',
+                'payment_status' => $paid ? 'Paid' : 'Pending',
+                'payment_status_normalized' => $paid ? 'paid' : 'pending',
+                'status' => 'Pending',
+                'order_status' => 'Pending',
+                'stripe_payment_intent_id' => is_string($session->payment_intent)
+                    ? $session->payment_intent
+                    : ($session->payment_intent->id ?? $order->stripe_payment_intent_id),
+            ]);
+
+            // Preserve items created during checkout. If this callback is the first
+            // record for a session, copy the purchased line items from Stripe.
+            if (!$order->items()->exists()) {
+                $lineItems = Session::allLineItems($session->id, ['limit' => 100]);
+
+                foreach ($lineItems->autoPagingIterator() as $lineItem) {
+                    $unitAmount = (int) ($lineItem->price->unit_amount
+                        ?? (int) round((($lineItem->amount_total ?? 0) / max((int) ($lineItem->quantity ?? 1), 1))));
+
+                    OrderItem::create([
+                        'order_id' => $order->id,
+                        'product_id' => null,
+                        'name' => $lineItem->description ?: 'Stripe item',
+                        'price' => $unitAmount,
+                        'quantity' => (int) ($lineItem->quantity ?? 1),
                     ]);
                 }
-            } catch (\Throwable $exception) {
-                report($exception);
             }
+        } catch (\Throwable $exception) {
+            report($exception);
         }
 
         return view('checkout-success', ['sessionId' => $sessionId]);

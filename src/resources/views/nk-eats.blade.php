@@ -31,12 +31,12 @@
     <!-- ===============================================-->
     <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="assets/css/theme.css" rel="stylesheet" />
-    <link href="assets/css/nk.css" rel="stylesheet" />
+    <link href="assets/css/nk.css?v=20261201-apppromo" rel="stylesheet" />
 
   </head>
 
 
-  <body>
+  <body class="nk-lp-body">
 
     <!-- ===============================================-->
     <!--    Main Content-->
@@ -62,14 +62,54 @@
           </div>
         </div>
       </nav>
-      <section class="py-5 overflow-hidden bg-primary" id="home">
+      <section class="pt-8 pb-5 overflow-hidden bg-white" id="home">
         <div class="container">
-          <div class="row flex-center">
-            <div class="col-md-5 col-lg-6 order-0 order-md-1 mt-8 mt-md-0"><a class="img-landing-banner" href="#!"><img class="img-fluid" src="assets/img/gallery/hero-header.png" alt="hero-header" /></a></div>
-            <div class="col-md-7 col-lg-6 py-8 text-md-start text-center">
-              <h1 class="display-1 fs-md-5 fs-lg-6 fs-xl-8 text-light">お腹すいてませんか？</h1>
-              <h1 class="text-800 mb-5 fs-4">数クリックで、あなたの近くの<br class="d-none d-xxl-block" />おいしい料理が見つかります</h1>
-              <div class="card w-xxl-75">
+          <div class="row align-items-center">
+
+            <!-- Right Column (Top on Mobile): Rotating Circular Animation -->
+            <div class="col-md-5 col-lg-6 order-0 order-md-1 d-flex justify-content-center mt-4 mt-md-0">
+              <div class="nk-wheel-container">
+
+                <!-- Rotating Outer Ring -->
+                <div class="nk-wheel-spinner" aria-hidden="true">
+                  <div class="wheel-item" style="--i:0">🌍</div>
+                  <div class="wheel-item" style="--i:1">🍶</div>
+                  <div class="wheel-item" style="--i:2">🥫</div>
+                  <div class="wheel-item" style="--i:3">🚢</div>
+                  <div class="wheel-item" style="--i:4">🏪</div>
+                  <div class="wheel-item" style="--i:5">🧑‍🍳</div>
+                  <div class="wheel-item" style="--i:6">🥩</div>
+                  <div class="wheel-item" style="--i:7">🐟</div>
+                  <div class="wheel-item" style="--i:8">🍕</div>
+                  <div class="wheel-item" style="--i:9">🐔</div>
+
+                  <!-- Pulsing Red Accent Triangles (offset half a step between items) -->
+                  <span class="wheel-triangle" style="--i:0"></span>
+                  <span class="wheel-triangle" style="--i:1"></span>
+                  <span class="wheel-triangle" style="--i:2"></span>
+                  <span class="wheel-triangle" style="--i:3"></span>
+                  <span class="wheel-triangle" style="--i:4"></span>
+                  <span class="wheel-triangle" style="--i:5"></span>
+                  <span class="wheel-triangle" style="--i:6"></span>
+                  <span class="wheel-triangle" style="--i:7"></span>
+                  <span class="wheel-triangle" style="--i:8"></span>
+                  <span class="wheel-triangle" style="--i:9"></span>
+                </div>
+
+                <!-- Stationary Center Logo -->
+                <div class="nk-wheel-center">
+                  <img src="assets/img/gallery/logo.svg" alt="NK-EATS" class="nk-wheel-logo" />
+                  <span class="nk-wheel-tagline">食生活 ♡ <strong>NK-EATS</strong></span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Left Column: Headline & Delivery/Pickup Search Card -->
+            <div class="col-md-7 col-lg-6 py-5 py-md-8 text-md-start text-center">
+              <h1 class="display-1 fs-md-5 fs-lg-6 fs-xl-8 text-dark">お腹すいてませんか？</h1>
+              <h2 class="text-800 mb-5 fs-4 fw-normal">数クリックで、あなたの近くの<br class="d-none d-xxl-block" />おいしい料理が見つかります</h2>
+              <div class="card w-xxl-75 shadow-sm border">
                 <div class="card-body">
                   <nav>
                     <div class="nav nav-tabs" id="nav-tab" role="tablist">
@@ -108,6 +148,7 @@
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </section>
@@ -115,8 +156,62 @@
 
       <!-- ============================================-->
       <!-- <section> begin ============================-->
-      <section class="py-0">
+      <section class="nk-shopprice py-8 overflow-hidden" id="shopprice">
+        <div class="container">
+          <div class="row align-items-center gy-5 gy-lg-0">
+            <div class="col-lg-6">
+              <div class="nk-burst">
+                <span class="nk-burst-glow"></span>
+                <span class="nk-shard s1" style="--r:18deg"></span><span class="nk-shard s2" style="--r:-30deg"></span>
+                <span class="nk-shard s3" style="--r:45deg"></span><span class="nk-shard s4" style="--r:-12deg"></span>
+                <span class="nk-shard s5" style="--r:60deg"></span><span class="nk-shard s6" style="--r:-50deg"></span>
+                <span class="nk-shard s7" style="--r:30deg"></span><span class="nk-shard s8" style="--r:-70deg"></span>
+                <div class="nk-burst-badge"><span class="nk-burst-circle">店舗<br>価格</span></div>
+              </div>
+            </div>
+            <div class="col-lg-6 text-lg-start text-center">
+              <p class="nk-shopprice-eyebrow">ShopPrice</p>
+              <h2 class="nk-shopprice-title">店舗価格で選べる<br>お店は<span class="nk-shopprice-num">23,000</span>店舗以上！<br><span class="nk-shopprice-free">送料無料</span></h2>
+              <p class="nk-shopprice-sub mb-4">23,000店舗以上から選択できます。<br>対象店舗ならデリバリー手数料も無料。</p>
+              <a class="btn nk-shopprice-cta" href="#!">詳細を見る<i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="nk-marquee mt-8 mt-lg-9"><div class="nk-marquee-track">
+          <div class="nk-marquee-group">
+            <div class="nk-brand-tile" style="--brand:#e4002b">大戸屋</div><div class="nk-brand-tile" style="--brand:#0066b3">ドミノ・ピザ</div>
+            <div class="nk-brand-tile" style="--brand:#009a44">セブン-イレブン</div><div class="nk-brand-tile" style="--brand:#e4002b">KFC</div>
+            <div class="nk-brand-tile" style="--brand:#e6a400">松屋</div><div class="nk-brand-tile" style="--brand:#d00000">pepper lunch</div>
+            <div class="nk-brand-tile" style="--brand:#006633">すき家</div><div class="nk-brand-tile" style="--brand:#ff6600">ワンダーラスト</div>
+          </div>
+          <div class="nk-marquee-group" aria-hidden="true">
+            <div class="nk-brand-tile" style="--brand:#e4002b">大戸屋</div><div class="nk-brand-tile" style="--brand:#0066b3">ドミノ・ピザ</div>
+            <div class="nk-brand-tile" style="--brand:#009a44">セブン-イレブン</div><div class="nk-brand-tile" style="--brand:#e4002b">KFC</div>
+            <div class="nk-brand-tile" style="--brand:#e6a400">松屋</div><div class="nk-brand-tile" style="--brand:#d00000">pepper lunch</div>
+            <div class="nk-brand-tile" style="--brand:#006633">すき家</div><div class="nk-brand-tile" style="--brand:#ff6600">ワンダーラスト</div>
+          </div>
+        </div></div>
+        <div class="nk-marquee nk-marquee-rev mt-3"><div class="nk-marquee-track">
+          <div class="nk-marquee-group">
+            <div class="nk-brand-tile" style="--brand:#008c45">モスバーガー</div><div class="nk-brand-tile" style="--brand:#e60012">天丼てんや</div>
+            <div class="nk-brand-tile" style="--brand:#c8102e">CoCo壱番屋</div><div class="nk-brand-tile" style="--brand:#0057a8">ジョナサン</div>
+            <div class="nk-brand-tile" style="--brand:#f2c200; color:#000">ドトール</div><div class="nk-brand-tile" style="--brand:#d6001c">ビッグボーイ</div>
+            <div class="nk-brand-tile" style="--brand:#00a651">なかau</div><div class="nk-brand-tile" style="--brand:#0057a8">ミスタードーナツ</div>
+          </div>
+          <div class="nk-marquee-group" aria-hidden="true">
+            <div class="nk-brand-tile" style="--brand:#008c45">モスバーガー</div><div class="nk-brand-tile" style="--brand:#e60012">天丼てんや</div>
+            <div class="nk-brand-tile" style="--brand:#c8102e">CoCo壱番屋</div><div class="nk-brand-tile" style="--brand:#0057a8">ジョナサン</div>
+            <div class="nk-brand-tile" style="--brand:#f2c200; color:#000">ドトール</div><div class="nk-brand-tile" style="--brand:#d6001c">ビッグボーイ</div>
+            <div class="nk-brand-tile" style="--brand:#00a651">なかau</div><div class="nk-brand-tile" style="--brand:#0057a8">ミスタードーナツ</div>
+          </div>
+        </div></div>
+      </section>
 
+      <!-- <section> begin ============================-->
+      
+
+      <!-- <section> begin ============================-->
+      <section class="py-0">
         <div class="container">
           <div class="row h-100 gx-2 mt-7">
             <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
@@ -515,7 +610,29 @@
       </section>
       <!-- <section> close ============================-->
       <!-- ============================================-->
-
+<section class="py-7 bg-white overflow-hidden" id="nk-app">
+        <div class="container">
+          <div class="row align-items-center gy-5 gy-lg-0">
+            <div class="col-lg-6 text-center">
+              <div class="nk-app-phones nk-reveal" data-delay="0">
+                <span class="nk-app-blob"></span>
+                <img class="nk-phone nk-phone-back" src="assets/img/gallery/app-screen-2.png" alt="NK-EATS アプリ 店舗詳細画面" onerror="this.onerror=null;this.src='assets/img/gallery/phone-cta-one.png'">
+                <img class="nk-phone nk-phone-front" src="assets/img/gallery/app-screen-1.png" alt="NK-EATS アプリ ランキング画面" onerror="this.onerror=null;this.src='assets/img/gallery/phone-cta-one.png'">
+                <span class="nk-app-badge"><span class="nk-app-badge-top">送料無料</span><span class="nk-app-badge-main">お店<br>価格</span></span>
+              </div>
+            </div>
+            <div class="col-lg-6 text-lg-start text-center">
+              <p class="nk-app-eyebrow nk-reveal" data-delay="100">Order smoothly</p>
+              <h2 class="nk-app-title nk-reveal" data-delay="200">NK-EATS アプリで、<br>もっと便利な注文体験を。</h2>
+              <p class="nk-app-sub nk-reveal" data-delay="300">お気に入りのお店を登録したり、注文履歴から簡単に再注文できます。アプリ限定クーポンなど、もっとお得な特典もご利用いただけます。</p>
+              <div class="d-flex flex-wrap justify-content-lg-start justify-content-center gap-3 nk-reveal" data-delay="400">
+                <a class="nk-store-btn" href="#!" aria-label="App Store からダウンロード"><i class="fab fa-apple"></i><span class="nk-store-txt"><span class="nk-store-small">App Store</span><span class="nk-store-big">からダウンロード</span></span></a>
+                <a class="nk-store-btn" href="#!" aria-label="Google Play で手に入れよう"><i class="fab fa-google-play"></i><span class="nk-store-txt"><span class="nk-store-small">Google Play</span><span class="nk-store-big">で手に入れよう</span></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="py-0">
         <div class="bg-holder" style="background-image:url(assets/img/gallery/cta-two-bg.png);background-position:center;background-size:cover;">
@@ -538,51 +655,21 @@
 
         <div class="container">
           <div class="row justify-content-lg-between">
-            <h5 class="lh-lg fw-bold text-white">主な配達エリア</h5>
+            
             <div class="col-6 col-md-4 col-lg-auto mb-3">
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">東京</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">大阪</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">名古屋</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">横浜</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">京都</a></li>
-              </ul>
+              
             </div>
             <div class="col-6 col-md-4 col-lg-auto mb-3">
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">福岡</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">札幌</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">神戸</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">仙台</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">広島</a></li>
-              </ul>
+              
             </div>
             <div class="col-6 col-md-4 col-lg-auto mb-3">
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">岡山</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">千葉</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">埼玉</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">静岡</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">新潟</a></li>
-              </ul>
+           
             </div>
             <div class="col-6 col-md-4 col-lg-auto mb-3">
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">熊本</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">鹿児島</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">金沢</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">松山</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">長崎</a></li>
-              </ul>
+              
             </div>
             <div class="col-6 col-md-4 col-lg-auto mb-3">
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">奈良</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">岐阜</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">宇都宮</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">松山</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">那覇</a></li>
-              </ul>
+             
             </div>
           </div>
           <hr class="text-900" />
@@ -652,7 +739,8 @@
             </div>
             
           </div>
-        </div><!-- end of .container-->
+        </div>
+        <!-- end of .container-->
 
       </section>
       <!-- <section> close ============================-->
@@ -704,7 +792,7 @@
 
             section.innerHTML = `<div class="container"><div class="row h-100"><div class="col-lg-7 mx-auto text-center mt-7 mb-5"><h5 class="fw-bold fs-3 fs-lg-5 lh-sm">${esc(title)}</h5></div><div class="col-12"><div class="carousel slide" id="${carouselId}" data-bs-touch="false" data-bs-interval="false"><div class="carousel-inner">${(chunks.length ? chunks : [[]]).map((chunk, index) => `
               <div class="carousel-item${index === 0 ? ' active' : ''}"${index === 0 ? ' data-bs-interval="10000"' : ''}><div class="row gx-3 h-100 align-items-center">${chunk.length ? chunk.map(product => `
-                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100" data-product-id="${Number(product.id)}">
+                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100 nk-menu-item" data-product-id="${Number(product.id)}">
                   <div class="card card-span h-100 rounded-3"><img class="img-fluid rounded-3 h-100" src="${esc(product.image_url || '/assets/img/gallery/cheese-burger.png')}" alt="${esc(product.name)}" style="height:220px!important;min-height:220px!important;width:100%;object-fit:cover" onerror="this.onerror=null;this.src='/assets/img/gallery/cheese-burger.png'">
                     <div class="card-body ps-0"><h5 class="fw-bold text-1000 text-truncate mb-1">${esc(product.name)}</h5><div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">NK-EATS</span></div><span class="text-1000 fw-bold" data-price="${Number(product.price)}">¥${Number(product.price).toLocaleString('ja-JP')}<small class="fw-normal">（税込）</small></span></div>
                   </div>
@@ -718,6 +806,22 @@
         } catch (error) {
           console.error('Unable to load storefront products', error);
         }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        const revealItems = document.querySelectorAll('#nk-app .nk-reveal');
+        if (!('IntersectionObserver' in window)) {
+          revealItems.forEach(item => item.classList.add('nk-inview'));
+          return;
+        }
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const delay = Number(entry.target.dataset.delay || 0);
+            window.setTimeout(() => entry.target.classList.add('nk-inview'), delay);
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.15 });
+        revealItems.forEach(item => observer.observe(item));
       });
     </script>
   </body>
