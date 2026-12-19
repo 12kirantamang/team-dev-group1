@@ -231,7 +231,7 @@ body{font-family:'Noto Sans JP','Plus Jakarta Sans',sans-serif}
 .nk-marquee { overflow:hidden; width:100%; }
 .nk-marquee-track {
   display:flex; width:max-content;
-  animation:nk-marquee-left 45s linear infinite;
+  animation:nk-marquee-left 45s linear iAhmednfinite;
   will-change:transform;
 }
 .nk-marquee-rev .nk-marquee-track { animation:nk-marquee-right 60s linear infinite; }
@@ -443,4 +443,366 @@ body{font-family:'Noto Sans JP','Plus Jakarta Sans',sans-serif}
   .nk-category-card { gap:8px; }
   .nk-category-card strong { font-size:14px; }
   .nk-review-card { padding:22px; }
+}
+
+/* =========================================
+   NK-EATS Premium Card Styles (Western Menu)
+   ========================================= */
+#western-menu {
+  --nk-orange: #F17228;
+  --nk-yellow: #FFB30E;
+  --nk-ink: #212529;
+  --nk-muted: #616161;
+}
+
+#western-menu .nk-menu-item,
+#western-menu .col-xl {
+  flex: 0 0 100%;
+  max-width: 100%;
+  width: 100%;
+}
+
+#western-menu .card-span {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(33, 37, 41, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#western-menu .card-span::before {
+  content: "人気";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #e60012;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#western-menu .card-span::after {
+  content: "♥";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--nk-orange);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+#western-menu .card-span img {
+  width: 100%;
+  height: 220px !important;
+  min-height: 220px !important;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0 !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+#western-menu .card-body {
+  padding: 16px 18px 18px !important;
+}
+
+#western-menu .card-body::before {
+  content: "🕐 20-30分   🛵 ¥200";
+  display: block;
+  margin: 8px 0;
+  color: var(--nk-muted);
+  font-size: 13px;
+}
+
+#western-menu .card-body::after {
+  content: "★ 4.8 (128)";
+  display: block;
+  margin-top: 6px;
+  color: var(--nk-orange);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#western-menu .card-body h5 {
+  color: var(--nk-ink) !important;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+#western-menu .text-primary {
+  color: var(--nk-muted) !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+#western-menu span[data-price] {
+  display: block;
+  margin-top: 8px;
+  color: var(--nk-orange) !important;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+#western-menu span[data-price] small {
+  margin-left: 4px;
+  color: #999;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+#western-menu span[data-price]::after {
+  content: "  -20%";
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--nk-yellow);
+  color: var(--nk-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#western-menu .nk-add {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--nk-orange) !important;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(241, 114, 40, 0.20);
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  #western-menu .nk-menu-item,
+  #western-menu .col-md-4,
+  #western-menu .col-xl {
+    flex: 0 0 50%;
+    max-width: 50%;
+    width: 50%;
+  }
+}
+
+@media (min-width: 1200px) {
+  #western-menu .nk-menu-item,
+  #western-menu .col-xl {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+    width: 33.333333%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #western-menu .card-span:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px rgba(33, 37, 41, 0.16);
+  }
+
+  #western-menu .card-span:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.92);
+  }
+
+  #western-menu .nk-add:hover {
+    background: #d96420 !important;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(241, 114, 40, 0.30);
+  }
+}
+
+/* =========================================
+   NK-EATS Premium Card Styles (Nepali Menu)
+   ========================================= */
+#nepali-menu {
+  --nk-orange: #F17228;
+  --nk-yellow: #FFB30E;
+  --nk-ink: #212529;
+  --nk-muted: #616161;
+}
+
+#nepali-menu .nk-menu-item,
+#nepali-menu .col-xl {
+  flex: 0 0 100%;
+  max-width: 100%;
+  width: 100%;
+}
+
+#nepali-menu .card-span {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(33, 37, 41, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#nepali-menu .card-span::before {
+  content: "人気";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #e60012;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#nepali-menu .card-span::after {
+  content: "♥";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--nk-orange);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+#nepali-menu .card-span img {
+  width: 100%;
+  height: 220px !important;
+  min-height: 220px !important;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0 !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+#nepali-menu .card-body {
+  padding: 16px 18px 18px !important;
+}
+
+#nepali-menu .card-body::before {
+  content: "🕐 20-30分   🛵 ¥200";
+  display: block;
+  margin: 8px 0;
+  color: var(--nk-muted);
+  font-size: 13px;
+}
+
+#nepali-menu .card-body::after {
+  content: "★ 4.8 (128)";
+  display: block;
+  margin-top: 6px;
+  color: var(--nk-orange);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#nepali-menu .card-body h5 {
+  color: var(--nk-ink) !important;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+#nepali-menu .text-primary {
+  color: var(--nk-muted) !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+#nepali-menu span[data-price] {
+  display: block;
+  margin-top: 8px;
+  color: var(--nk-orange) !important;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+#nepali-menu span[data-price] small {
+  margin-left: 4px;
+  color: #999;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+#nepali-menu span[data-price]::after {
+  content: "  -20%";
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--nk-yellow);
+  color: var(--nk-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#nepali-menu .nk-add {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--nk-orange) !important;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(241, 114, 40, 0.20);
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  #nepali-menu .nk-menu-item,
+  #nepali-menu .col-md-4,
+  #nepali-menu .col-xl {
+    flex: 0 0 50%;
+    max-width: 50%;
+    width: 50%;
+  }
+}
+
+@media (min-width: 1200px) {
+  #nepali-menu .nk-menu-item,
+  #nepali-menu .col-xl {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+    width: 33.333333%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #nepali-menu .card-span:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px rgba(33, 37, 41, 0.16);
+  }
+
+  #nepali-menu .card-span:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.92);
+  }
+
+  #nepali-menu .nk-add:hover {
+    background: #d96420 !important;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(241, 114, 40, 0.30);
+  }
 }
